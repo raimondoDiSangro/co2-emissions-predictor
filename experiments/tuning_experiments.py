@@ -6,7 +6,6 @@ from sklearn.cluster import KMeans
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import cross_val_score, GridSearchCV
 from sklearn.model_selection import train_test_split
-from yellowbrick.cluster import KElbowVisualizer
 
 # test test
 # from sklearn.metrics import accuracy_score
@@ -44,14 +43,24 @@ df.drop(labels=['make', 'model', 'vehicle_class', 'transmission', 'fuel_type', '
 y = df['co2_emissions']
 df.drop('co2_emissions', axis=1, inplace=True)
 # print(df.head())
-X_train, X_test, y_train, y_test = train_test_split(df, y, test_size=0.25, random_state=0, shuffle=1)
+X_train, X_test, y_train, y_test = train_test_split(df, y, test_size=0.25, random_state=0, shuffle=True)
 
 # determining the best k value with the elbow method
-model = KMeans()
-visualizer = KElbowVisualizer(model, k=(4, 400))
+# (Yellowbrick's KElbowVisualizer is not compatible with scikit-learn >= 1.8,
+# so the distortion curve is computed directly with scikit-learn.)
+ks = range(4, 400)
+distortions = []
+for k in ks:
+    km = KMeans(n_clusters=k)
+    km.fit(X_train)
+    distortions.append(km.inertia_)
 
-visualizer.fit(X_train)  # Fit the data to the visualizer
-visualizer.show()  # Draw/show/poof the data
+plt.figure(figsize=(10, 6))
+plt.plot(list(ks), distortions, marker='o', markersize=2)
+plt.title('Elbow Method for Optimal k')
+plt.xlabel('k')
+plt.ylabel('Distortion')
+plt.show()
 
 # exploratory data analysis visualization and analysis
 # plt.figure(figsize=(10, 8))
@@ -115,7 +124,7 @@ def rfr_model(df, input_data):
     y = df['co2_emissions']
     df.drop('co2_emissions', axis=1, inplace=True)
     # print(df.head())
-    X_train, X_test, y_train, y_test = train_test_split(df, y, test_size=0.25, random_state=0, shuffle=1)
+    X_train, X_test, y_train, y_test = train_test_split(df, y, test_size=0.25, random_state=0, shuffle=True)
 
     grid_result = gsc.fit(X_train, y_train)
     best_params = grid_result.best_params_
@@ -128,7 +137,7 @@ def rfr_model(df, input_data):
     print(best_params["max_depth"])
     print(best_params["n_estimators"])
 
-    # X_train, X_test, y_train, y_test = train_test_split(df, y, test_size=0.25, random_state=0, shuffle=1)
+    # X_train, X_test, y_train, y_test = train_test_split(df, y, test_size=0.25, random_state=0, shuffle=True)
 
     # regr = RandomForestRegressor(random_state=0, max_depth=8)
     # regr = SVR(max_iter=5000)
@@ -142,7 +151,7 @@ def rfr_model(df, input_data):
 
     # reshape the numpy array as we are predicting for only on instance
     input_data_reshaped = input_data_as_numpy_array.reshape(1, -1)
-    prediction = int(regr.predict(input_data_reshaped))
+    prediction = int(regr.predict(input_data_reshaped)[0])
 
     # uncomment to print the test and train accuracies
     # print("rfr train accuracy", regr.score(X_train, y_train))

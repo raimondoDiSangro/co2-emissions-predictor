@@ -52,7 +52,7 @@ plt.title('Consumption Gallon by Fuel Type')
 
 # Correlation
 f, ax = plt.subplots(figsize=[14, 8])
-sns.heatmap(df.corr(), annot=True, fmt=".2f")
+sns.heatmap(df.corr(numeric_only=True), annot=True, fmt=".2f")
 ax.set_title("Correlation Matrix", fontsize=20)
 plt.show()
 

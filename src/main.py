@@ -83,7 +83,6 @@ class Dialogue(tk.Frame):
         self.regression_result = tk.Text(self, height=10, width=50)
         self.regression_result.grid(column=1, row=5, sticky=tk.E, padx=5, pady=5)
 
-        # self.kmeans_result = tk.Text(self, height=20, width=50)
         self.kmeans_result = ScrolledText(self, height=20, width=48)
 
         self.kmeans_result.grid(column=1, row=7, sticky=tk.E, padx=5, pady=5)
@@ -142,32 +141,14 @@ class Dialogue(tk.Frame):
         if (message == 1) and (input_check == 0):
             messagebox.showerror("Error", "Please insert all the values required")
 
-        # cars_cat_kmeans = ['make', 'model', 'engine_size', 'cylinders', 'fuel_consumption_city',
-        # 'fuel_consumption_hwy', 'fuel_consumption_comb']
-
-        # values = {'engine_size': self.engine_size, 'cylinders': self.cylinders, 'fuel_consumption_city':
-        # self.fuel_consumption_city, 'fuel_consumption_hwy': self.fuel_consumption_hwy, 'fuel_consumption_comb':
-        # self.fuel_consumption_comb}
-
         if (input_check == 0) and (message == 0):
-            # svr_result = str(svr_model(self.cars_df, input_data))
-            # self.cars_df = pd.read_csv(DATA_PATH)
-
-            # float_svr_result = (svr_model(self.cars_df, input_data))
-            # self.cars_df = pd.read_csv(DATA_PATH)
-
-            # decision_tree_result = str(decision_tree_model(self.cars_df, input_data))
-            # self.cars_df = pd.read_csv(DATA_PATH)
 
             random_forest_result = str(rfr_model(self.cars_df, input_data))
             self.cars_df = pd.read_csv(DATA_PATH)
 
-            #float_forest_result = (rfr_model(self.cars_df, input_data))
             float_forest_result = int(random_forest_result)
             self.cars_df = pd.read_csv(DATA_PATH)
 
-            # self.regression_result.insert(tk.END, "Svr result: " + svr_result + "g/km\n")
-            # self.regression_result.insert(tk.END, "Decision Tree result:" + decision_tree_result + "g/km\n")
             self.regression_result.insert(tk.END, random_forest_result + "g/km\n")
 
             # gathering the values to be passed to the k-means algorithm
@@ -176,10 +157,8 @@ class Dialogue(tk.Frame):
                       'fuel_consumption_city': self.fuel_consumption_city,
                       'fuel_consumption_hwy': self.fuel_consumption_hwy,
                       'fuel_consumption_comb': self.fuel_consumption_comb,
-                      # 'co2_emissions': float_svr_result
                       'co2_emissions': float_forest_result}
 
-            # self.cars_df = pd.read_csv(DATA_PATH)
             result_kmeans = cluster_kMeans(self.cars_df, cars_cat_kmeans, values)
 
             if len(result_kmeans) == 0:  # prints an error message if there are no similar cars in the dataset

@@ -22,7 +22,7 @@ Emission figures are not always at hand when comparing cars. Given engine size, 
 
 ## Tech stack
 
-Python · pandas · NumPy · scikit-learn (RandomForestRegressor, LinearSVR, DecisionTreeRegressor, KMeans, GridSearchCV) · seaborn / matplotlib · Yellowbrick · Tkinter
+Python · pandas · NumPy · scikit-learn (RandomForestRegressor, LinearSVR, DecisionTreeRegressor, KMeans, GridSearchCV) · seaborn / matplotlib · Tkinter
 
 ## Getting started
 
